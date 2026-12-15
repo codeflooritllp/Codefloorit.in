@@ -1,10 +1,10 @@
-import { Check } from "lucide-react";
 import { useSeo, breadcrumbLd, crumbs, SITE_URL } from "../lib/seo";
 import { CONTACT, PRINCIPLES, TEAM, whatsappLink } from "../data/site";
 import { CtaBand, PageHero, Reveal, SectionHeading } from "../components/ui";
 import { ProcessSection, Testimonials, WhySection } from "../components/sections";
 import { BigWord, MediaReveal, Stagger } from "../components/editorial";
 import { Workspace } from "../components/Illustrations";
+import CinematicFounder from "../components/CinematicFounder";
 
 const trail = crumbs({ name: "About Us", path: "/about" });
 
@@ -81,34 +81,7 @@ export default function About() {
         </div>
       </section>
 
-      {TEAM.length > 0 && (
-        <section className="section">
-          <div className="container">
-            <SectionHeading eyebrow="Leadership" title={TEAM.length > 1 ? "The people behind Codefloor IT" : "Meet the founder"} />
-            {TEAM.map((t) => (
-              <Reveal as="article" key={t.name} className="card spot panel team">
-                <div>
-                  {t.photo && <img src={t.photo} width="96" height="96" alt="" loading="lazy" decoding="async" className="team__photo" />}
-                  <h3>{t.name}</h3>
-                  <p className="team__role">{t.role}, Codefloor IT Tech LLP</p>
-                  <p>{t.bio}</p>
-                  {t.quote && <blockquote className="team__quote"><p>“{t.quote}”</p></blockquote>}
-                </div>
-                {t.expertise && (
-                  <div>
-                    <h4 className="team__h">Areas of expertise</h4>
-                    <ul className="checks">
-                      {t.expertise.map((x) => (
-                        <li key={x}><Check size={16} aria-hidden="true" /> {x}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
+      {TEAM.map((t) => <CinematicFounder key={t.name} person={t} />)}
 
       <ProcessSection />
       <WhySection />

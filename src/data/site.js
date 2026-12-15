@@ -149,9 +149,9 @@ export const PRICING_TERMS = {
      { name: "Full name", role: "Founder", bio: "One or two sentences", photo: "/team/<file>.webp (optional)" } */
 export const TEAM = [
   {
-    name: "Shreyansh Kharadi",
+    name: "Shreyansh",
     role: "Founder & Designated Partner",
-    bio: "Shreyansh Kiritbhai Kharadi founded Codefloor IT Tech LLP to help businesses use technology to simplify operations, improve efficiency and find new room to grow. He works hands-on in web development and believes technology should solve real problems for the business, not just look impressive.",
+    bio: "Shreyansh founded Codefloor IT Tech LLP to help businesses use technology to simplify operations, improve efficiency and find new room to grow. He works hands-on in web development and believes technology should solve real problems for the business, not just look impressive.",
     expertise: [
       "Website and web application development",
       "Custom software solutions",
