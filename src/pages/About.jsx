@@ -1,9 +1,10 @@
-import { useSeo, breadcrumbLd, crumbs } from "../lib/seo";
-import { PRINCIPLES } from "../data/site";
+import { useSeo, breadcrumbLd, crumbs, SITE_URL } from "../lib/seo";
+import { CONTACT, PRINCIPLES, TEAM, whatsappLink } from "../data/site";
 import { CtaBand, PageHero, Reveal, SectionHeading } from "../components/ui";
-import { ProcessSection, WhySection } from "../components/sections";
+import { ProcessSection, Testimonials, WhySection } from "../components/sections";
 import { BigWord, MediaReveal, Stagger } from "../components/editorial";
 import { Workspace } from "../components/Illustrations";
+import CinematicFounder from "../components/CinematicFounder";
 
 const trail = crumbs({ name: "About Us", path: "/about" });
 
@@ -14,7 +15,17 @@ export default function About() {
       "Codefloor IT is a software and web development company in Ahmedabad, Gujarat. We learn how your business works first, then build practical software.",
     path: "/about",
     pageType: "AboutPage",
-    jsonLd: breadcrumbLd(trail),
+    jsonLd: [
+      breadcrumbLd(trail),
+      ...TEAM.map((t) => ({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: t.name,
+        jobTitle: t.role,
+        worksFor: { "@id": `${SITE_URL}/#organization` },
+        knowsAbout: t.expertise,
+      })),
+    ],
   });
 
   return (
@@ -70,8 +81,35 @@ export default function About() {
         </div>
       </section>
 
+      {TEAM.map((t) => <CinematicFounder key={t.name} person={t} />)}
+
       <ProcessSection />
       <WhySection />
+      <Testimonials />
+
+      <section className="section">
+        <div className="container container--narrow">
+          <SectionHeading eyebrow="Company details" title="Who you will be working with" />
+          <Reveal>
+            <dl className="facts">
+              <div><dt>Registered name</dt><dd>Codefloor IT Tech LLP</dd></div>
+              <div><dt>Based in</dt><dd>{CONTACT.location}</dd></div>
+              <div><dt>Email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
+              <div><dt>Phone</dt><dd><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></dd></div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd>
+                  <a href={whatsappLink("Hello Codefloor IT, I would like to discuss a project.")} target="_blank" rel="noopener noreferrer">
+                    Message us on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </dd>
+              </div>
+              <div><dt>Who we work with</dt><dd>Businesses in Ahmedabad, across Gujarat and India, and international clients over video calls</dd></div>
+            </dl>
+          </Reveal>
+        </div>
+      </section>
+
       <CtaBand />
     </>
   );
